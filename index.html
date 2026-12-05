@@ -527,7 +527,7 @@ html.depth body{overflow-x:hidden}
 }
 
 {
-  /* фон: повільний «подих» камери, паралакс від курсора, наїзд при скролі вглиб, русалочки в променях прожекторів */
+  /* фон: повільний «подих» камери, паралакс від курсора, наїзд при скролі вглиб, пил у світлі прожекторів */
   const cam = document.getElementById('bgcam');
   const cv = document.getElementById('dust');
   const ctx = cv.getContext('2d');
@@ -541,41 +541,14 @@ html.depth body{overflow-x:hidden}
     dpr = Math.min(devicePixelRatio || 1, 2);
     W = cv.clientWidth; H = cv.clientHeight;
     cv.width = W * dpr; cv.height = H * dpr;
-    const n = W < 700 ? 9 : 20;
+    const n = W < 700 ? 60 : 135;
     dots = Array.from({ length: n }, () => {
       const b = beams[Math.floor(rnd() * beams.length)];
-      const big = rnd();
-      return { x: b * W + (rnd() - 0.5) * W * 0.12, y: rnd() * H, r: 18 + big * 26, v: 0.18 + rnd() * 0.42, ph: rnd() * 6.28, a: 0.45 + rnd() * 0.45, dir: rnd() < 0.5 ? -1 : 1, green: rnd() < 0.3 };
+      return { x: b * W + (rnd() - 0.5) * W * 0.12, y: rnd() * H, r: 0.9 + rnd() * 2.7, v: 0.12 + rnd() * 0.38, ph: rnd() * 6.28, a: 0.22 + rnd() * 0.6 };
     });
   };
   addEventListener('pointermove', e => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
   const prog = () => document.documentElement.classList.contains('depth') ? Math.min(1, scrollY / (innerHeight * 1.1 * 5)) : Math.min(1, scrollY / innerHeight);
-  /* русалочка: власний силует (голова, волосся, руки, хвіст із плавцем), хвіст і волосся гойдаються */
-  const mermaid = (x, y, size, rot, w, a, green) => {
-    if (a <= 0.01) return;
-    const k = size / 40;
-    ctx.save();
-    ctx.translate(x, y); ctx.rotate(rot); ctx.scale(k, k);
-    ctx.globalAlpha = a;
-    ctx.fillStyle = green ? '#5fd3a0' : '#efeee9';
-    ctx.strokeStyle = ctx.fillStyle;
-    ctx.beginPath();
-    ctx.moveTo(-2.5, -16); ctx.quadraticCurveTo(-8 + w, -12, -6.5 + w * 2, -2); ctx.quadraticCurveTo(-4.5, -8, -2, -11); ctx.closePath();
-    ctx.fill();
-    ctx.beginPath(); ctx.arc(0, -13, 3.4, 0, 6.283); ctx.fill();
-    ctx.lineWidth = 1.4; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(-2.5, -8); ctx.quadraticCurveTo(-6, -11 + w, -8.5, -15 + w * 1.5); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(2.5, -8); ctx.quadraticCurveTo(6, -6 - w, 8.5, -9 - w * 1.5); ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(-3, -9); ctx.bezierCurveTo(-4, -4, -3.2, 0, -2.7, 3);
-    ctx.quadraticCurveTo(-2.6 + w, 10, w * 1.6, 17);
-    ctx.quadraticCurveTo(-5 + w * 2, 19, -7.5 + w * 2.4, 24.5); ctx.quadraticCurveTo(-2 + w * 2, 21.5, w * 1.8, 20.5);
-    ctx.quadraticCurveTo(2 + w * 2, 21.5, 7.5 + w * 2.4, 24.5); ctx.quadraticCurveTo(5 + w * 2, 19, 1.3 + w * 1.6, 17);
-    ctx.quadraticCurveTo(2.8 + w, 10, 2.7, 3);
-    ctx.bezierCurveTo(3.2, 0, 4, -4, 3, -9); ctx.closePath();
-    ctx.fill();
-    ctx.restore();
-  };
   const frame = t => {
     const s = t / 1000;
     tx += (mx - tx) * 0.04; ty += (my - ty) * 0.04;
@@ -586,11 +559,13 @@ html.depth body{overflow-x:hidden}
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
     for (const d of dots) {
-      d.y -= d.v; d.x += Math.sin(s * 0.5 + d.ph) * 0.35;
-      if (d.y < -60) { d.y = H + 60; }
-      const fade = Math.min(1, Math.max(0, d.y / (H * 0.45))) * Math.min(1, (H + 60 - d.y) / 80);
-      const sway = Math.sin(s * 2.2 + d.ph);
-      mermaid(d.x - tx * 27, d.y - ty * 15, d.r, d.dir * (0.25 + 0.12 * Math.cos(s * 0.5 + d.ph)), sway, d.a * fade, d.green);
+      d.y -= d.v; d.x += Math.sin(s * 0.6 + d.ph) * 0.22;
+      if (d.y < -10) { d.y = H + 10; }
+      const tw = 0.5 + 0.5 * Math.sin(s * 1.3 + d.ph);
+      const fade = Math.min(1, d.y / (H * 0.5));
+      ctx.globalAlpha = d.a * tw * fade;
+      ctx.fillStyle = '#dfe8ff';
+      ctx.beginPath(); ctx.arc(d.x - tx * 27, d.y - ty * 15, d.r, 0, 6.283); ctx.fill();
     }
     if (!still) requestAnimationFrame(frame);
   };
