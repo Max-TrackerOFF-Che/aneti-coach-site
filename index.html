@@ -281,7 +281,7 @@ html.depth body{overflow-x:hidden}
     </div>
     <div class="player" id="player">
       <video id="pb" class="pbg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
-      <video id="pv" muted loop playsinline preload="metadata" aria-label="Відео етапу"></video>
+      <video id="pv" muted loop playsinline autoplay preload="metadata" aria-label="Відео етапу"></video>
       <div class="pph" id="pph"><b id="pphT" class="dsp">Набір</b><span id="pphS">Тут буде відео етапу</span></div>
       <div class="pcap"><span id="pcapN">01</span><span id="pcapT">Набір</span></div>
     </div>
@@ -433,15 +433,21 @@ html.depth body{overflow-x:hidden}
     v.load(); bg.load();
     if (play) { v.play().catch(() => {}); bg.play().catch(() => {}); }
   };
-  v.addEventListener('loadeddata', () => { player.classList.add('has'); player.classList.toggle('vert', v.videoHeight > v.videoWidth); });
-  v.addEventListener('error', () => player.classList.remove('has'));
+  v.addEventListener('loadeddata', () => { boot = false; player.classList.add('has'); player.classList.toggle('vert', v.videoHeight > v.videoWidth); });
+  let boot = true;
+  v.addEventListener('error', () => {
+    player.classList.remove('has');
+    const i = tabs.findIndex(t => t.classList.contains('on'));
+    if (boot && i < tabs.length - 1) pick(i + 1, true); else boot = false;
+  });
+  v.addEventListener('playing', () => { boot = false; });
   tabs.forEach((b, i) => b.addEventListener('click', () => pick(i, true)));
   document.querySelector('.road').addEventListener('keydown', e => {
     const i = tabs.findIndex(t => t.classList.contains('on'));
     if (e.key === 'ArrowRight') { e.preventDefault(); const n = (i + 1) % tabs.length; pick(n, true); tabs[n].focus(); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); const n = (i + tabs.length - 1) % tabs.length; pick(n, true); tabs[n].focus(); }
   });
-  pick(0, false);
+  pick(0, true);
 }
 </script>
 </body>
