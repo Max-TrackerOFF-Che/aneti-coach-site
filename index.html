@@ -86,13 +86,24 @@ h2{font-size:clamp(34px,5vw,60px);margin:0 0 28px}
 .res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .res .pair{display:grid;grid-template-columns:1fr 1fr;gap:4px}
 .res .ph{aspect-ratio:3/4}
-.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:12px}
-.road div{padding:22px 20px 26px;border-left:2px solid var(--cream);position:relative}
-.road div:last-child{background:var(--acc);border-color:var(--acc);color:#fff}
-.road b{display:block;font-size:clamp(20px,2.2vw,30px);margin-bottom:8px}
-.road span{font-size:15px;color:#cfcdc5}.road div:last-child span{color:#eafff4}
-.stage{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:end;margin-bottom:48px}
-.stage .ph{aspect-ratio:4/3}
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:12px}
+.road button{all:unset;box-sizing:border-box;cursor:pointer;padding:20px 20px 24px;border-left:2px solid rgba(239,238,233,.35);display:block;transition:background .3s,border-color .3s,color .3s}
+.road button:hover{background:rgba(239,238,233,.06);border-color:var(--cream)}
+.road button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.road button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.road b{display:block;font-size:clamp(15px,1.75vw,24px);margin-bottom:8px;overflow-wrap:normal;white-space:nowrap}
+.road span{font-size:15px;color:#cfcdc5}.road button.on span{color:#eafff4}
+.player{position:relative;aspect-ratio:16/7;background:#141413;border:1px solid rgba(239,238,233,.15);overflow:hidden}
+.player video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.player.has video{opacity:1}
+.pph{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:10px;background:repeating-linear-gradient(135deg,rgba(239,238,233,.06) 0 2px,transparent 2px 16px);transition:opacity .5s}
+.pph b{font-size:clamp(36px,6vw,80px)}
+.pph span{color:var(--mute);font-size:14px}
+.player.has .pph{opacity:0}
+.pcap{position:absolute;left:20px;bottom:16px;display:flex;gap:12px;font-size:14px;color:var(--cream);text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.pcap span:first-child{color:var(--acc);font-weight:600}
+.player.swap .pph b{animation:fu .6s var(--ease) both}
+.stage{margin-bottom:24px;max-width:760px}
 .food{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
 .food .ph{aspect-ratio:1}
 .food p{margin:10px 0 0;font-weight:600}
@@ -133,8 +144,8 @@ html.depth body{overflow-x:hidden}
 @keyframes ri{from{opacity:0;transform:translateX(-50%) translateY(4vh) scale(1.03)}}
 @keyframes ln{from{transform:scaleX(0)}}
 
-@media(max-width:900px){.fmt,.res,.food{grid-template-columns:1fr}.fmt article,.fmt article+article{padding:24px 0;border-right:0;border-bottom:1px solid rgba(239,238,233,.2)}.road{grid-template-columns:1fr 1fr}.stage,.about{grid-template-columns:1fr}.about .ph{aspect-ratio:16/10}.res .ph{aspect-ratio:4/5}}
-@media(max-width:640px){.cols{display:none}.burger{display:block;margin:-10px -10px 0 0}.mq{top:18vh}.track{font-size:13vh}.portrait{height:74vh}.rule{bottom:96px}.ftr{font-size:12px;padding-bottom:20px}.ftr .r .btn{display:none}.cta{grid-template-columns:1fr}.road{grid-template-columns:1fr}.food{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.fmt,.res,.food{grid-template-columns:1fr}.fmt article,.fmt article+article{padding:24px 0;border-right:0;border-bottom:1px solid rgba(239,238,233,.2)}.road{grid-template-columns:1fr 1fr}.player{aspect-ratio:16/9}.stage,.about{grid-template-columns:1fr}.about .ph{aspect-ratio:16/10}.res .ph{aspect-ratio:4/5}}
+@media(max-width:640px){.cols{display:none}.burger{display:block;margin:-10px -10px 0 0}.mq{top:18vh}.track{font-size:13vh}.portrait{height:74vh}.rule{bottom:96px}.ftr{font-size:12px;padding-bottom:20px}.ftr .r .btn{display:none}.cta{grid-template-columns:1fr}.road{grid-template-columns:1fr 1fr}.road button{padding:14px}.road span{display:none}.player{aspect-ratio:4/5}.food{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){.bgv{display:none}*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}.track{animation:none}}
 </style>
 </head>
@@ -260,18 +271,23 @@ html.depth body{overflow-x:hidden}
 <section class="band scene" id="stage" data-name="Змагання">
   <div class="wrap">
     <div class="stage">
-      <div class="ph">Фото: Анна на сцені в зеленому купальнику (є в профілі)</div>
       <div>
         <h2 class="dsp">Шлях до сцени</h2>
-        <p>Анна сама проходить увесь цикл, тому знає його зсередини. Його ж проходять її спортсменки.</p>
+        <p>Анна сама проходить увесь цикл, тому знає його зсередини. Його ж проходять її спортсменки. Оберіть етап, щоб подивитися, як він виглядає.</p>
       </div>
     </div>
-    <div class="road">
-      <div><b class="dsp">Набір</b><span>Будуємо мʼязи: більше їжі, важчі ваги.</span></div>
-      <div><b class="dsp">Сушка</b><span>Знімаємо жир, зберігаючи форму.</span></div>
-      <div><b class="dsp">Підготовка</b><span>Позування, пік форми, деталі образу.</span></div>
-      <div><b class="dsp">Сцена 2026</b><span>Старт сезону змагань.</span></div>
+    <div class="player" id="player">
+      <video id="pv" muted loop playsinline preload="metadata" aria-label="Відео етапу"></video>
+      <div class="pph" id="pph"><b id="pphT" class="dsp">Набір</b><span id="pphS">Тут буде відео етапу</span></div>
+      <div class="pcap"><span id="pcapN">01</span><span id="pcapT">Набір</span></div>
     </div>
+    <div class="road" role="tablist" aria-label="Етапи підготовки">
+      <button role="tab" aria-selected="true" class="on" data-video="video/nabir.mp4" data-poster=""><b class="dsp">Набір</b><span>Будуємо мʼязи: більше їжі, важчі ваги.</span></button>
+      <button role="tab" aria-selected="false" data-video="video/sushka.mp4"><b class="dsp">Сушка</b><span>Знімаємо жир, зберігаючи форму.</span></button>
+      <button role="tab" aria-selected="false" data-video="video/pidgotovka.mp4"><b class="dsp">Підготовка</b><span>Позування, пік форми, деталі образу.</span></button>
+      <button role="tab" aria-selected="false" data-video="video/scena.mp4"><b class="dsp">Сцена 2026</b><span>Старт сезону змагань.</span></button>
+    </div>
+    <p class="note" style="margin-top:16px">Відео поки немає: потрібні 4 короткі ролики з її хайлайтів «Набір», «Сушусь», «Підготовка» і «Competition2026». Покладіть їх у папку video/ з назвами nabir.mp4, sushka.mp4, pidgotovka.mp4, scena.mp4, і вони підхопляться самі.</p>
   </div>
 </section>
 
@@ -393,6 +409,33 @@ html.depth body{overflow-x:hidden}
   addEventListener('resize', enable);
   mq.addEventListener('change', enable);
   enable();
+}
+
+{
+  const tabs = [...document.querySelectorAll('.road button')];
+  const player = document.getElementById('player');
+  const v = document.getElementById('pv');
+  const set = (id, t) => { document.getElementById(id).textContent = t; };
+  const pick = (i, play) => {
+    const b = tabs[i];
+    tabs.forEach((x, k) => { x.classList.toggle('on', k === i); x.setAttribute('aria-selected', k === i); });
+    const name = b.querySelector('b').textContent;
+    set('pphT', name); set('pcapT', name); set('pcapN', String(i + 1).padStart(2, '0'));
+    set('pphS', 'Тут буде відео етапу «' + name + '»');
+    player.classList.remove('has', 'swap'); void player.offsetWidth; player.classList.add('swap');
+    v.src = b.dataset.video;
+    v.load();
+    if (play) v.play().catch(() => {});
+  };
+  v.addEventListener('loadeddata', () => player.classList.add('has'));
+  v.addEventListener('error', () => player.classList.remove('has'));
+  tabs.forEach((b, i) => b.addEventListener('click', () => pick(i, true)));
+  document.querySelector('.road').addEventListener('keydown', e => {
+    const i = tabs.findIndex(t => t.classList.contains('on'));
+    if (e.key === 'ArrowRight') { e.preventDefault(); const n = (i + 1) % tabs.length; pick(n, true); tabs[n].focus(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); const n = (i + tabs.length - 1) % tabs.length; pick(n, true); tabs[n].focus(); }
+  });
+  pick(0, false);
 }
 </script>
 </body>
