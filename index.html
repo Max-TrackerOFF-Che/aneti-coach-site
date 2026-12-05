@@ -34,7 +34,10 @@ h2{font-size:clamp(40px,6vw,72px);margin:0 0 28px}
 .cream .note{color:#6b6a63}
 
 /* hero */
-.hero{position:relative;height:100dvh;min-height:560px;overflow:hidden;background:radial-gradient(120% 80% at 50% 30%,#2a2a27,#0e0e0d 70%)}
+.hero{position:relative;height:100dvh;min-height:560px;overflow:hidden;background:#000}
+.bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.1) 40%,rgba(0,0,0,.6));}
+.grain{position:absolute;inset:0;z-index:25;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .hdr{position:absolute;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:flex-start;padding:24px max(5vw,16px) 0}
 .brand{font-size:19px;font-weight:600;letter-spacing:.01em}
 .cols{display:flex;gap:clamp(40px,6vw,96px);font-size:14px}
@@ -109,12 +112,14 @@ footer{padding:24px max(5vw,16px);display:flex;justify-content:space-between;fle
 
 @media(max-width:900px){.fmt,.res,.food{grid-template-columns:1fr}.fmt article,.fmt article+article{padding:24px 0;border-right:0;border-bottom:1px solid rgba(239,238,233,.2)}.road{grid-template-columns:1fr 1fr}.stage,.about{grid-template-columns:1fr}.about .ph{aspect-ratio:16/10}.res .ph{aspect-ratio:4/5}}
 @media(max-width:640px){.cols{display:none}.burger{display:block;margin:-10px -10px 0 0}.mq{top:18vh}.track{font-size:16vh}.portrait{height:70vh}.rule{bottom:96px}.ftr{font-size:12px;padding-bottom:20px}.ftr .r .btn{display:none}.cta{grid-template-columns:1fr}.road{grid-template-columns:1fr}.food{grid-template-columns:1fr 1fr}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}.track{animation:none}}
+@media(prefers-reduced-motion:reduce){.bgv{display:none}*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}.track{animation:none}}
 </style>
 </head>
 <body>
 
 <section class="hero" id="top">
+  <video class="bgv fi" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260818_072341_50851634-bbc3-4c33-9acc-7647d4db44aa.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <div class="grain" aria-hidden="true"></div>
   <header class="hdr">
     <a href="#top" class="brand fu" style="animation-delay:.8s">Аня Гончарук</a>
     <div class="cols">
