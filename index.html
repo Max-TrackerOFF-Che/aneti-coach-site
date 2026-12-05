@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Анна Гончарук — тренер</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: персональний сайт тренерки, впевнено й стримано, як журнал про спорт
+   IDEA   розворот фітнес-журналу: величезне імʼя біжить за портретом, сторінки як спуски
+   PICTURE портрет-вирізка поверх бігучого рядка «Анна Гончарук»; далі шлях до сцени: набір → сушка → підготовка → змагання
+   COLOUR чорний #0e0e0d і кремовий #efeee9 полями на всю ширину, один акцент: смарагд її змагального купальника #1d8a5e
+   TYPE   Archivo (стиснена 800 для імені й заголовків, звичайна 400 для тексту)
+   LAYOUT перший екран 100dvh однією композицією; далі смуги чорна/кремова, на телефоні все в одну колонку */
+:root{color-scheme:dark;--ink:#0e0e0d;--cream:#efeee9;--mute:#9c9a92;--acc:#1d8a5e;--ease:cubic-bezier(.22,1,.36,1);--ease2:cubic-bezier(.76,0,.24,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--ink);color:var(--cream);font:16px/1.6 "Archivo",Helvetica,Arial,sans-serif;font-stretch:100%;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+.dsp{font-stretch:68%;font-weight:800;letter-spacing:-.02em;line-height:.95;text-transform:uppercase}
+.band{padding:clamp(56px,8vw,120px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.cream{background:var(--cream);color:var(--ink)}
+.ph{position:relative;background:repeating-linear-gradient(135deg,rgba(239,238,233,.07) 0 2px,transparent 2px 14px),#1c1c1a;border:1px solid rgba(239,238,233,.18);display:grid;place-items:end start;padding:14px;font-size:13px;color:var(--mute)}
+.cream .ph{background:repeating-linear-gradient(135deg,rgba(14,14,13,.07) 0 2px,transparent 2px 14px),#e2e1da;border-color:rgba(14,14,13,.18);color:#5d5c56}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;background:var(--acc);color:#fff;font-weight:600;transition:transform .3s var(--ease),background .3s}
+.btn:hover{background:#17744f;transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+h2{font-size:clamp(40px,6vw,72px);margin:0 0 28px}
+.note{font-size:13px;color:var(--mute)}
+.cream .note{color:#6b6a63}
+
+/* hero */
+.hero{position:relative;height:100dvh;min-height:560px;overflow:hidden;background:radial-gradient(120% 80% at 50% 30%,#2a2a27,#0e0e0d 70%)}
+.hdr{position:absolute;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:flex-start;padding:24px max(5vw,16px) 0}
+.brand{font-size:19px;font-weight:600;letter-spacing:.01em}
+.cols{display:flex;gap:clamp(40px,6vw,96px);font-size:14px}
+.cols ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.cols a{transition:opacity .3s}.cols a:hover{opacity:.6}
+.mq{position:absolute;inset:14vh 0 auto;z-index:10;overflow:hidden}
+.track{display:flex;width:max-content;white-space:nowrap;font-size:26vh;animation:mq 30s linear infinite}
+.track span{padding-right:6vw}
+.portrait{position:absolute;z-index:20;left:50%;bottom:0;width:min(46vh,78vw);height:82vh;transform:translateX(-50%);border-radius:46% 46% 0 0/30% 30% 0 0;background:linear-gradient(180deg,rgba(239,238,233,.10),rgba(239,238,233,.03)),repeating-linear-gradient(135deg,rgba(239,238,233,.08) 0 2px,transparent 2px 14px);border:1px dashed rgba(239,238,233,.35);display:grid;place-items:center;text-align:center;font-size:13px;color:#c9c7bf;padding:20px;backdrop-filter:blur(2px)}
+.rule{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:112px;height:2px;background:var(--cream);z-index:10;transform-origin:left}
+.ftr{position:absolute;inset:auto 0 0;z-index:30;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:0 max(5vw,16px) 28px;font-size:14px;line-height:1.6}
+.ftr .r{text-align:right}
+.ftr .btn{min-height:44px;padding:0 20px;font-size:14px}
+
+/* mobile drawer */
+.burger{display:none;position:relative;z-index:50;width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer}
+.burger i{position:absolute;left:10px;width:24px;height:2px;background:var(--cream);transition:transform .5s var(--ease2),opacity .3s}
+.burger i:nth-child(1){top:15px}.burger i:nth-child(2){top:21px}.burger i:nth-child(3){top:27px}
+.open .burger i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.open .burger i:nth-child(2){opacity:0}
+.open .burger i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.shade{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.45);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .5s}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:45;width:80%;max-width:380px;background:#141414;padding:96px 32px 40px;transform:translateX(100%);transition:transform .6s var(--ease2);display:flex;flex-direction:column;gap:36px}
+.open .shade{opacity:1;pointer-events:auto}.open .drawer{transform:none}
+.drawer small{display:block;font-size:13px;color:var(--mute);margin-bottom:12px}
+.drawer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.drawer li{opacity:0;transform:translateY(20px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.open .drawer li{opacity:1;transform:none}
+.drawer .big a{font-size:34px}
+
+/* sections */
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:start}
+.about .ph{aspect-ratio:4/5}
+.lead{font-size:clamp(22px,2.4vw,30px);line-height:1.3;margin:0 0 24px;font-weight:500}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:24px;margin-top:40px;border-top:1px solid rgba(14,14,13,.2);padding-top:24px}
+.facts b{display:block;font-size:clamp(28px,3vw,40px);font-stretch:68%;font-weight:800;line-height:1}
+.fmt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--cream)}
+.fmt article{padding:28px 28px 32px 0;border-right:1px solid rgba(239,238,233,.2);display:flex;flex-direction:column;gap:12px}
+.fmt article+article{padding-left:28px}.fmt article:last-child{border-right:0}
+.fmt h3{font-size:30px;margin:0}
+.fmt ul{margin:0;padding-left:18px;color:#cfcdc5}
+.fmt .where{margin-top:auto;font-size:14px;color:var(--mute)}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.res .pair{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.res .ph{aspect-ratio:3/4}
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:12px}
+.road div{padding:22px 20px 26px;border-left:2px solid var(--cream);position:relative}
+.road div:last-child{background:var(--acc);border-color:var(--acc);color:#fff}
+.road b{display:block;font-size:clamp(26px,3vw,38px);margin-bottom:8px}
+.road span{font-size:15px;color:#cfcdc5}.road div:last-child span{color:#eafff4}
+.stage{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:end;margin-bottom:48px}
+.stage .ph{aspect-ratio:4/3}
+.food{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+.food .ph{aspect-ratio:1}
+.food p{margin:10px 0 0;font-weight:600}
+.cta{text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end}
+.cta h2{font-size:clamp(48px,9vw,128px);margin:0}
+.addr{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:24px;margin-top:48px;padding-top:24px;border-top:1px solid rgba(239,238,233,.2);font-size:15px}
+.addr small{display:block;color:var(--mute);font-size:13px}
+footer{padding:24px max(5vw,16px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mute);border-top:1px solid rgba(239,238,233,.12)}
+
+/* entrance */
+.fu{animation:fu .9s var(--ease) both}
+.fi{animation:fi 1.2s ease-out both}
+.ri{animation:ri 1.4s var(--ease) .3s both}
+.ln{animation:ln 1.1s var(--ease2) 1.2s both}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes fi{from{opacity:0}}
+@keyframes fu{from{opacity:0;transform:translateY(28px)}}
+@keyframes ri{from{opacity:0;transform:translateX(-50%) translateY(4vh) scale(1.03)}}
+@keyframes ln{from{transform:scaleX(0)}}
+
+@media(max-width:900px){.fmt,.res,.food{grid-template-columns:1fr}.fmt article,.fmt article+article{padding:24px 0;border-right:0;border-bottom:1px solid rgba(239,238,233,.2)}.road{grid-template-columns:1fr 1fr}.stage,.about{grid-template-columns:1fr}.about .ph{aspect-ratio:16/10}.res .ph{aspect-ratio:4/5}}
+@media(max-width:640px){.cols{display:none}.burger{display:block;margin:-10px -10px 0 0}.mq{top:18vh}.track{font-size:16vh}.portrait{height:70vh}.rule{bottom:96px}.ftr{font-size:12px;padding-bottom:20px}.ftr .r .btn{display:none}.cta{grid-template-columns:1fr}.road{grid-template-columns:1fr}.food{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}.track{animation:none}}
+</style>
+</head>
+<body>
+
+<section class="hero" id="top">
+  <header class="hdr">
+    <a href="#top" class="brand fu" style="animation-delay:.8s">Аня Гончарук</a>
+    <div class="cols">
+      <span class="fu" style="animation-delay:.9s">Львів</span>
+      <ul>
+        <li class="fu" style="animation-delay:1s"><a href="#about">Про мене</a></li>
+        <li class="fu" style="animation-delay:1.08s"><a href="#formats">Формати</a></li>
+        <li class="fu" style="animation-delay:1.16s"><a href="#results">Результати</a></li>
+        <li class="fu" style="animation-delay:1.24s"><a href="#stage">Змагання</a></li>
+      </ul>
+      <ul>
+        <li class="fu" style="animation-delay:1.15s"><a href="https://www.instagram.com/aneti_coach/">Instagram</a></li>
+        <li class="fu" style="animation-delay:1.23s"><a href="#contact">Запис</a></li>
+        <li class="fu" style="animation-delay:1.31s"><a href="#food">Рецепти</a></li>
+      </ul>
+    </div>
+    <button class="burger fu" style="animation-delay:.9s" id="burger" aria-label="Меню" aria-expanded="false"><i></i><i></i><i></i></button>
+  </header>
+
+  <div class="mq fu" style="animation-delay:.5s" aria-hidden="true">
+    <div class="track dsp"><span>Анна Гончарук&nbsp;— тренер&nbsp;—</span><span>Анна Гончарук&nbsp;— тренер&nbsp;—</span></div>
+  </div>
+
+  <div class="portrait ri">Тут буде портрет Анни: PNG-вирізка без фону, щоб бігучий рядок проходив за нею. Позаду можна поставити фото залу на весь екран.</div>
+
+  <div class="rule ln"></div>
+
+  <div class="ftr">
+    <div class="fu" style="animation-delay:1.4s">Персональні та онлайн тренування<br>Total fitness, Стрийська 45<br>Підготовка до змагань</div>
+    <div class="r fu" style="animation-delay:1.55s"><a class="btn" href="https://www.instagram.com/aneti_coach/">Записатися в директ ↗</a></div>
+  </div>
+</section>
+
+<div class="shade" id="shade"></div>
+<nav class="drawer" aria-label="Меню">
+  <div>
+    <small>Сторінки</small>
+    <ul class="big">
+      <li style="transition-delay:.3s"><a href="#about">Про мене</a></li>
+      <li style="transition-delay:.38s"><a href="#formats">Формати</a></li>
+      <li style="transition-delay:.46s"><a href="#results">Результати</a></li>
+      <li style="transition-delay:.54s"><a href="#stage">Змагання</a></li>
+    </ul>
+  </div>
+  <div>
+    <small>Звʼязок</small>
+    <ul>
+      <li style="transition-delay:.55s"><a href="https://www.instagram.com/aneti_coach/">Instagram @aneti_coach</a></li>
+      <li style="transition-delay:.61s"><a href="#contact">Стрийська 45, Total fitness</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="band cream" id="about">
+  <div class="wrap about">
+    <div class="ph">Фото: Анна в залі, вертикальне</div>
+    <div>
+      <h2 class="dsp">Про мене</h2>
+      <p class="lead">Я тренерка зі Львова. Веду людей у залі й онлайн, а сама готуюсь і виходжу на сцену з бодифітнесу.</p>
+      <p>Працюю з тим, що вам потрібно зараз: скинути, набрати чи вперше прийти в зал без страху. Даю програму на верх і низ, харчування без голодування і чесний контроль прогресу. Те, що раджу, перевіряю на собі: і набір, і сушку, і підготовку до старту.</p>
+      <div class="facts">
+        <div><b>Зал</b>Total fitness, Стрийська 45</div>
+        <div><b>Онлайн</b>з будь-якого міста</div>
+        <div><b>2026</b>сезон змагань</div>
+      </div>
+      <p class="note" style="margin-top:28px">Тексти написані за її Instagram і поки чернетка: варто звірити з Анною, додати досвід, сертифікати й скільки років тренує.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="formats">
+  <div class="wrap">
+    <h2 class="dsp">Як працюємо</h2>
+    <div class="fmt">
+      <article>
+        <h3 class="dsp">Персонально в залі</h3>
+        <p>Тренування один на один, техніка під наглядом, програма під вашу ціль.</p>
+        <ul><li>Перше заняття: заміри й діагностика</li><li>Програма на верх і низ</li><li>Поради з харчування</li></ul>
+        <p class="where">Total fitness, Стрийська 45, Львів</p>
+      </article>
+      <article>
+        <h3 class="dsp">Онлайн-ведення</h3>
+        <p>Програма в телефоні, відео вправ і звʼязок з тренеркою щотижня.</p>
+        <ul><li>План тренувань на місяць</li><li>Розбір техніки по відео</li><li>Щотижневий звіт і корекція</li></ul>
+        <p class="where">Будь-яке місто, зал або дім</p>
+      </article>
+      <article>
+        <h3 class="dsp">Підготовка до сцени</h3>
+        <p>Для тих, хто хоче на змагання: набір, сушка, позування і пік форми до дати старту.</p>
+        <ul><li>План на весь сезон</li><li>Харчування на кожну фазу</li><li>Позування й вихід на сцену</li></ul>
+        <p class="where">У залі або онлайн</p>
+      </article>
+    </div>
+    <p class="note" style="margin-top:24px">Наповнення форматів і ціни треба взяти в Анни; поки ціни не показуємо, а ведемо в директ.</p>
+  </div>
+</section>
+
+<section class="band cream" id="results">
+  <div class="wrap">
+    <h2 class="dsp">Результати</h2>
+    <div class="res">
+      <div><div class="pair"><div class="ph">До</div><div class="ph">Після</div></div><p>Клієнтка 1: термін і що змінилось</p></div>
+      <div><div class="pair"><div class="ph">До</div><div class="ph">Після</div></div><p>Клієнтка 2: термін і що змінилось</p></div>
+      <div><div class="pair"><div class="ph">До</div><div class="ph">Після</div></div><p>Власна форма Анни: набір → сушка</p></div>
+    </div>
+    <p class="note">Сюди йдуть справжні фото «до/після» з її профілю, лише зі згоди клієнтів. Відгуки не вигадуємо: додамо, коли Анна надішле.</p>
+  </div>
+</section>
+
+<section class="band" id="stage">
+  <div class="wrap">
+    <div class="stage">
+      <div class="ph">Фото: Анна на сцені в зеленому купальнику (є в профілі)</div>
+      <div>
+        <h2 class="dsp">Шлях до сцени</h2>
+        <p>Анна сама проходить увесь цикл, тому знає його зсередини. Його ж проходять її спортсменки.</p>
+      </div>
+    </div>
+    <div class="road">
+      <div><b class="dsp">Набір</b><span>Будуємо мʼязи: більше їжі, важчі ваги.</span></div>
+      <div><b class="dsp">Сушка</b><span>Знімаємо жир, зберігаючи форму.</span></div>
+      <div><b class="dsp">Підготовка</b><span>Позування, пік форми, деталі образу.</span></div>
+      <div><b class="dsp">Сцена 2026</b><span>Старт сезону змагань.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band cream" id="food">
+  <div class="wrap">
+    <h2 class="dsp">Їжа, яку хочеться</h2>
+    <p style="max-width:60ch;margin:-12px 0 28px">Рецепти без цукру й нудьги з її рубрик «FOOD» і «Батончики». Кожен можна відкрити в Instagram.</p>
+    <div class="food">
+      <div><div class="ph">Фото рецепта</div><p>Шоколадний млинець з бананом</p></div>
+      <div><div class="ph">Фото рецепта</div><p>Протеїнові батончики</p></div>
+      <div><div class="ph">Фото рецепта</div><p>Ще один рецепт з FOOD 4.0</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="contact">
+  <div class="wrap">
+    <div class="cta">
+      <h2 class="dsp">Почнемо?</h2>
+      <a class="btn" href="https://www.instagram.com/aneti_coach/">Написати в директ ↗</a>
+    </div>
+    <div class="addr">
+      <div><small>Зал</small>Total fitness<br>Стрийська 45, Львів</div>
+      <div><small>Instagram</small>@aneti_coach</div>
+      <div><small>Формати</small>Персонально, онлайн, підготовка до змагань</div>
+    </div>
+  </div>
+</section>
+
+<footer><span>© 2026 Анна Гончарук</span><span>Чорновий макет сайту, фото поки заглушки</span></footer>
+
+<script>
+{
+  const b = document.getElementById('burger');
+  const s = document.getElementById('shade');
+  const set = o => {
+    document.body.classList.toggle('open', o);
+    b.setAttribute('aria-expanded', o);
+    document.body.style.overflow = o ? 'hidden' : '';
+  };
+  b.addEventListener('click', () => set(!document.body.classList.contains('open')));
+  s.addEventListener('click', () => set(false));
+  document.querySelectorAll('.drawer a').forEach(a => a.addEventListener('click', () => set(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+}
+</script>
+</body>
+</html>
