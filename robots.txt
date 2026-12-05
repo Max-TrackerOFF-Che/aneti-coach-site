@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://max-trackeroff-che.github.io/aneti-coach-site/sitemap.xml
