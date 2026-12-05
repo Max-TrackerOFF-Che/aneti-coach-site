@@ -40,8 +40,8 @@ h2{font-size:clamp(34px,5vw,60px);margin:0 0 28px}
 .bgfix{position:fixed;inset:0;z-index:0;background:#000;pointer-events:none}
 .dim{position:fixed;inset:0;z-index:0;background:#000;opacity:0;pointer-events:none}
 .bgsvg{position:absolute;inset:0;width:100%;height:100%;animation:fi 1.6s ease-out both}
-.beam{mix-blend-mode:normal;opacity:.35;animation:beam 9s ease-in-out infinite}
-@keyframes beam{0%,100%{opacity:.18}50%{opacity:.6}}
+#bgcam{transform-origin:873px 450px;will-change:transform}
+#dust{position:absolute;inset:0;width:100%;height:100%}
 .bgfix::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.25) 40%,rgba(0,0,0,.7))}
 .grain{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .hdr{position:absolute;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:flex-start;padding:24px max(5vw,16px) 0}
@@ -163,19 +163,15 @@ html.depth body{overflow-x:hidden}
 
 @media(max-width:900px){.fmt,.res,.food{grid-template-columns:1fr}.fmt article,.fmt article+article{padding:24px 0;border-right:0;border-bottom:1px solid rgba(239,238,233,.2)}.road{grid-template-columns:1fr 1fr}.player{aspect-ratio:16/9}.stage,.about{grid-template-columns:1fr}.aimg{max-height:80vh;width:auto;max-width:100%}.res .ph{aspect-ratio:4/5}}
 @media(max-width:640px){.cols{display:none}.burger{display:block;margin:-10px -10px 0 0}.mq{top:18vh}.track{font-size:13vh}.portrait{height:74vh}.rule{bottom:96px}.ftr{font-size:12px;padding-bottom:20px}.ftr .r .btn{display:none}.cta{grid-template-columns:1fr}.road{grid-template-columns:1fr 1fr}.road button{padding:14px}.road span{display:none}.player{aspect-ratio:4/5}.food{grid-template-columns:1fr 1fr}}
-@media(prefers-reduced-motion:reduce){.beam{animation:none}*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}.track{animation:none}}
+@media(prefers-reduced-motion:reduce){#dust{display:none}*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}.track{animation:none}}
 </style>
 </head>
 <body>
 <div class="bgfix" aria-hidden="true">
   <svg class="bgsvg" viewBox="0 0 1747 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs>
-      <filter id="soft" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="5"/></filter>
-      <linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe0ff" stop-opacity=".55"/><stop offset=".55" stop-color="#9fb8e8" stop-opacity=".12"/><stop offset="1" stop-color="#9fb8e8" stop-opacity="0"/></linearGradient>
-    </defs>
-    <image href="stage-bg.webp" x="-20" y="-20" width="1787" height="940" preserveAspectRatio="xMidYMid slice" filter="url(#soft)"/>
-    <g class="beams"><polygon class="beam" style="animation-delay:-0.0s" points="34,35 46,35 450,820 150,820" fill="url(#bm)"/><polygon class="beam" style="animation-delay:-1.7s" points="209,70 221,70 570,860 270,860" fill="url(#bm)"/><polygon class="beam" style="animation-delay:-3.4s" points="364,125 376,125 710,880 410,880" fill="url(#bm)"/><polygon class="beam" style="animation-delay:-5.1s" points="499,175 511,175 850,900 550,900" fill="url(#bm)"/><polygon class="beam" style="animation-delay:-6.8s" points="634,220 646,220 970,900 670,900" fill="url(#bm)"/><polygon class="beam" style="animation-delay:-8.5s" points="969,225 981,225 1030,900 730,900" fill="url(#bm)"/><polygon class="beam" style="animation-delay:-10.2s" points="1114,195 1126,195 1150,900 850,900" fill="url(#bm)"/><polygon class="beam" style="animation-delay:-11.9s" points="1364,125 1376,125 1350,880 1050,880" fill="url(#bm)"/><polygon class="beam" style="animation-delay:-13.6s" points="1679,35 1691,35 1650,860 1350,860" fill="url(#bm)"/></g>
+    <g id="bgcam"><image href="stage-bg.webp" x="-60" y="-40" width="1867" height="980" preserveAspectRatio="xMidYMid slice"/></g>
   </svg>
+  <canvas id="dust" aria-hidden="true"></canvas>
 </div>
 <div class="dim" id="dim" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
@@ -347,7 +343,7 @@ html.depth body{overflow-x:hidden}
       <div><small>Instagram</small>@aneti_coach</div>
       <div><small>Формати</small>Персонально, онлайн, підготовка до змагань</div>
     </div>
-    <footer><span>© 2026 Анна Гончарук</span><span>Чорновий макет сайту, фото поки заглушки</span></footer>
+    <footer><span>© 2026 Анна Гончарук</span><span>Чорновий макет сайту</span></footer>
   </div>
 </section>
 </div>
@@ -491,6 +487,54 @@ html.depth body{overflow-x:hidden}
   };
   box.addEventListener('click', go);
   v.addEventListener('ended', () => box.classList.remove('on'));
+}
+
+{
+  /* фон: повільний «подих» камери, паралакс від курсора, наїзд при скролі вглиб, пил у світлі прожекторів */
+  const cam = document.getElementById('bgcam');
+  const cv = document.getElementById('dust');
+  const ctx = cv.getContext('2d');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let mx = 0, my = 0, tx = 0, ty = 0, W = 0, H = 0, dpr = 1;
+  let seed = 7;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const beams = [0.03, 0.12, 0.21, 0.29, 0.37, 0.56, 0.64, 0.78, 0.96];
+  let dots = [];
+  const size = () => {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    const n = W < 700 ? 40 : 90;
+    dots = Array.from({ length: n }, () => {
+      const b = beams[Math.floor(rnd() * beams.length)];
+      return { x: b * W + (rnd() - 0.5) * W * 0.12, y: rnd() * H, r: 0.6 + rnd() * 1.8, v: 0.08 + rnd() * 0.25, ph: rnd() * 6.28, a: 0.15 + rnd() * 0.45 };
+    });
+  };
+  addEventListener('pointermove', e => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
+  const prog = () => document.documentElement.classList.contains('depth') ? Math.min(1, scrollY / (innerHeight * 1.1 * 5)) : Math.min(1, scrollY / innerHeight);
+  const frame = t => {
+    const s = t / 1000;
+    tx += (mx - tx) * 0.04; ty += (my - ty) * 0.04;
+    const p = prog();
+    const breathe = Math.sin(s / 6) * 0.012;
+    const sc = 1.04 + breathe + p * 0.14;
+    cam.setAttribute('transform', 'translate(' + (873 - tx * 40) + ' ' + (450 - ty * 24 - p * 30) + ') scale(' + sc.toFixed(4) + ') translate(-873 -450)');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    for (const d of dots) {
+      d.y -= d.v; d.x += Math.sin(s * 0.6 + d.ph) * 0.15;
+      if (d.y < -10) { d.y = H + 10; }
+      const tw = 0.5 + 0.5 * Math.sin(s * 1.3 + d.ph);
+      const fade = Math.min(1, d.y / (H * 0.5));
+      ctx.globalAlpha = d.a * tw * fade;
+      ctx.fillStyle = '#dfe8ff';
+      ctx.beginPath(); ctx.arc(d.x - tx * 18, d.y - ty * 10, d.r, 0, 6.283); ctx.fill();
+    }
+    if (!still) requestAnimationFrame(frame);
+  };
+  const ro = new ResizeObserver(size); ro.observe(cv);
+  size();
+  requestAnimationFrame(frame);
 }
 </script>
 </body>
