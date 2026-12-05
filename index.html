@@ -150,6 +150,31 @@ html.depth body{overflow-x:hidden}
 .hint{position:fixed;right:max(2vw,14px);top:calc(50% + 124px);max-width:9em;text-align:right;line-height:1.35;z-index:70;font-size:13px;color:var(--mute);display:none;transition:opacity .5s}
 .depth .hint{display:block}
 
+/* плаваюче меню: значок-бургер, розгортається при наведенні, видно після першого екрана */
+.fnav{position:fixed;top:20px;right:max(5vw,16px);z-index:80;width:52px;height:52px;border-radius:26px;background:rgba(14,14,13,.55);border:1px solid rgba(239,238,233,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden;opacity:0;transform:translateY(-14px) scale(.9);pointer-events:none;transition:opacity .45s var(--ease),transform .45s var(--ease),width .55s var(--ease2),height .55s var(--ease2),border-radius .55s var(--ease2),background .3s}
+.past .fnav{opacity:1;transform:none;pointer-events:auto}
+.fnav.open{width:236px;height:386px;border-radius:18px;background:rgba(14,14,13,.94)}
+.fbtn{position:absolute;top:0;right:0;width:50px;height:50px;border:0;background:none;cursor:pointer;padding:0}
+.fbtn:focus-visible{outline:2px solid var(--acc);outline-offset:-4px;border-radius:25px}
+.fbtn i{position:absolute;left:15px;width:20px;height:2px;border-radius:1px;background:var(--cream);transition:transform .5s var(--ease2),opacity .3s,width .4s var(--ease2)}
+.fbtn i:nth-child(1){top:18px}.fbtn i:nth-child(2){top:24px;width:14px}.fbtn i:nth-child(3){top:30px}
+.fnav:not(.open):hover .fbtn i:nth-child(2){width:20px}
+.fnav.open .fbtn i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.fnav.open .fbtn i:nth-child(2){opacity:0;transform:translateX(8px)}
+.fnav.open .fbtn i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.fnav ul{list-style:none;margin:0;padding:58px 22px 20px;display:grid;gap:2px;width:236px}
+.fnav li{opacity:0;transform:translateX(14px);transition:opacity .3s,transform .4s var(--ease)}
+.fnav.open li{opacity:1;transform:none}
+.fnav.open li:nth-child(1){transition-delay:.12s}.fnav.open li:nth-child(2){transition-delay:.16s}.fnav.open li:nth-child(3){transition-delay:.2s}.fnav.open li:nth-child(4){transition-delay:.24s}.fnav.open li:nth-child(5){transition-delay:.28s}.fnav.open li:nth-child(6){transition-delay:.32s}.fnav.open li:nth-child(7){transition-delay:.38s}
+.fnav a{display:flex;align-items:center;min-height:40px;font-size:16px;color:#cfcdc5;transition:color .25s,padding .25s}
+.fnav a:hover,.fnav a.cur{color:var(--cream);padding-left:6px}
+.fnav a.cur::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc);margin-right:10px}
+.fnav .fcta{margin-top:8px;justify-content:center;border-radius:999px;background:var(--acc);color:#fff;font-weight:600}
+.fnav .fcta:hover{padding-left:0;background:#17744f;color:#fff}
+.past .hdr{opacity:0;pointer-events:none}
+.hdr{transition:opacity .4s}
+@media(max-width:640px){.fnav{top:14px}}
+
 /* entrance */
 .fu{animation:fu .9s var(--ease) both}
 .fi{animation:fi 1.2s ease-out both}
@@ -212,6 +237,18 @@ html.depth body{overflow-x:hidden}
   </div>
 </section>
 
+<nav class="fnav" id="fnav" aria-label="Навігація">
+  <button type="button" class="fbtn" id="fbtn" aria-label="Відкрити меню" aria-expanded="false" aria-controls="flist"><i></i><i></i><i></i></button>
+  <ul id="flist">
+    <li><a href="#top">Початок</a></li>
+    <li><a href="#about">Про мене</a></li>
+    <li><a href="#formats">Формати</a></li>
+    <li><a href="#results">Результати</a></li>
+    <li><a href="#stage">Змагання</a></li>
+    <li><a href="#food">Рецепти</a></li>
+    <li><a href="#contact" class="fcta">Записатися ↗</a></li>
+  </ul>
+</nav>
 <div class="hint" id="hint">Гортайте, щоб рухатися вглиб</div>
 <div class="shade" id="shade"></div>
 <nav class="drawer" aria-label="Меню">
@@ -535,6 +572,40 @@ html.depth body{overflow-x:hidden}
   const ro = new ResizeObserver(size); ro.observe(cv);
   size();
   requestAnimationFrame(frame);
+}
+
+{
+  const nav = document.getElementById('fnav');
+  const btn = document.getElementById('fbtn');
+  const links = [...nav.querySelectorAll('a')];
+  const ids = links.map(a => a.getAttribute('href').slice(1));
+  const hoverable = matchMedia('(hover: hover) and (pointer: fine)');
+  let closeT = 0;
+  const set = o => { nav.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); btn.setAttribute('aria-label', o ? 'Закрити меню' : 'Відкрити меню'); };
+  nav.addEventListener('mouseenter', () => { if (hoverable.matches) { clearTimeout(closeT); set(true); } });
+  nav.addEventListener('mouseleave', () => { if (hoverable.matches) closeT = setTimeout(() => set(false), 250); });
+  btn.addEventListener('click', () => set(hoverable.matches ? true : !nav.classList.contains('open')));
+  links.forEach(a => a.addEventListener('click', () => set(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+  document.addEventListener('click', e => { if (!nav.contains(e.target)) set(false); });
+  const root = document.documentElement;
+  const tick = () => {
+    const depth = root.classList.contains('depth');
+    const step = innerHeight * (depth ? 1.1 : 1);
+    const p = scrollY / step;
+    const past = depth ? p > 0.45 : scrollY > innerHeight * 0.7;
+    document.body.classList.toggle('past', past);
+    if (!past) set(false);
+    let cur = 0;
+    if (depth) cur = Math.round(p);
+    else ids.forEach((id, i) => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < innerHeight * 0.4) cur = i; });
+    const sceneIds = [...document.querySelectorAll('.scene')].map(s => s.id);
+    const curId = depth ? sceneIds[cur] : ids[cur];
+    links.forEach(a => a.classList.toggle('cur', a.getAttribute('href') === '#' + curId && !a.classList.contains('fcta')));
+  };
+  addEventListener('scroll', tick, { passive: true });
+  addEventListener('resize', tick);
+  tick();
 }
 </script>
 </body>
